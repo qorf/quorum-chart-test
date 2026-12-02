@@ -4,6 +4,7 @@ use Libraries.Interface.Controls.Charts.Chart
 use Libraries.Interface.Events.KeyboardListener
 use Libraries.Interface.Events.KeyboardEvent
 use Libraries.Interface.Layouts.ManualLayout
+use Libraries.Game.DesktopConfiguration
 
 class Main is Game, KeyboardListener
     Array<ChartTest> bars
@@ -21,6 +22,9 @@ class Main is Game, KeyboardListener
     integer svgDelay = 0 //the chart is not fully setup when it was writing in the first frame, so I'm giving it some delay
 
     action Main
+        
+DesktopConfiguration config = GetDesktopConfiguration()
+        //config:useVulkan = false
         StartGame()
     end
 

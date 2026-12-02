@@ -13,6 +13,7 @@ class ScatterPlotFlipOrientationTest is ChartTest
         ScatterPlot chart = frame:ScatterPlot()
         chart:SetTitle("ScatterPlot Flip Orientation Test")
         chart:SetSubtitle("Two Columns - One Factor")
+
         chart:FlipOrientation()
         
         return chart

@@ -68,7 +68,7 @@ class Main is Game
             svgDelay = svgDelay + 1
             currentChart:Save("/SourceCode/" +currentName+ ".svg")
             if index >=chartsArr:GetSize() - 1  and svgDelay > delay
-                Exit()
+                //Exit()
             end
         end
         
