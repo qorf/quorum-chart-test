@@ -1,0 +1,26 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.LineChart
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Compute.Statistics.Charts.LineChartCreator
+
+/*
+    Made with the creator, since the data frame still sends two factors to its older
+    chart. Check: x is A to D, one line per Factor2 level (no, yes), no panels.
+*/
+class LineChartOneColumnTwoFactorTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData3Factors.csv")
+        // Columns: 1 is Column1, 2 is Column2, 3 to 5 are Factor1 to Factor3.
+        LineChartCreator creator
+        creator:AddColumn(1)
+        creator:AddFactor(3)
+        creator:AddFactor(4)
+
+        LineChart chart = cast(LineChart, frame:CreateChart(creator))
+        chart:SetTitle("LineChart One Column - Two Factors")
+        chart:SetSubtitle("One Column - Two Factors")
+
+        return chart
+    end
+end

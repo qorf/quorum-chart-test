@@ -1,0 +1,27 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Regression lines are not made for panels in this first version. Check: the chart
+    still draws and navigates the same as ScatterPlotTwoColumnThreeFactorTest, with no
+    regression lines and no error.
+*/
+class ScatterPlotTwoColumnThreeFactorRegressionTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData3Factors.csv")
+        frame:AddSelectedColumns("Column2")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedFactors("Factor1")
+        frame:AddSelectedFactors("Factor2")
+        frame:AddSelectedFactors("Factor3")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Two Columns - Three Factors Regression")
+        chart:SetSubtitle("Two Columns - Three Factors")
+        chart:ShowLinearRegression(true)
+
+        return chart
+    end
+end

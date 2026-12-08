@@ -1,0 +1,27 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.PieChart
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Compute.Statistics.Charts.PieChartCreator
+
+/*
+    Made with the creator, since the data frame still sends two factors to its older
+    one-wedge-per-combination chart. Check: one pie per Factor2 level (no, yes), wedges
+    A to D in each.
+*/
+class PieChartOneColumnTwoFactorTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData3Factors.csv")
+        // Columns: 1 is Column1, 2 is Column2, 3 to 5 are Factor1 to Factor3.
+        PieChartCreator creator
+        creator:AddColumn(1)
+        creator:AddFactor(3)
+        creator:AddFactor(4)
+
+        PieChart chart = cast(PieChart, frame:CreateChart(creator))
+        chart:SetTitle("PieChart One Column - Two Factors")
+        chart:SetSubtitle("One Column - Two Factors")
+
+        return chart
+    end
+end

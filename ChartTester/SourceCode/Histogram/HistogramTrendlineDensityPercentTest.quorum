@@ -1,0 +1,19 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.Histogram
+use Libraries.Interface.Controls.Charts.Chart
+
+class HistogramTrendlineDensityPercentTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        
+        Histogram chart = frame:Histogram()
+        chart:SetTitle("Histogram Trendline Density Percent Test")
+        chart:SetSubtitle("Density curve, frequency as percent")
+        chart:ShowTrendLine(true)
+        chart:SetTrendLineType(chart:DENSITY_CURVE)
+        chart:SetFrequencyAsPercent(true)
+        return chart
+    end
+end

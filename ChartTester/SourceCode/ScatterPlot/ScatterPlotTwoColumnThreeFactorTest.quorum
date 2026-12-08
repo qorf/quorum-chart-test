@@ -1,0 +1,25 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: a grid of panels, a column per Factor2 level and a row per Factor3 level, each
+    named like "no, North"; points colored A to D; no D points in the no, East panel.
+*/
+class ScatterPlotTwoColumnThreeFactorTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData3Factors.csv")
+        frame:AddSelectedColumns("Column2")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedFactors("Factor1")
+        frame:AddSelectedFactors("Factor2")
+        frame:AddSelectedFactors("Factor3")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Two Columns - Three Factors")
+        chart:SetSubtitle("Two Columns - Three Factors")
+
+        return chart
+    end
+end

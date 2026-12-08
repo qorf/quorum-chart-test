@@ -1,0 +1,24 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: a panel per Factor3 level (North, South, East), groups A to D in each, yes and no
+    colors, one legend, one shared scale, and the empty slot (D, no) in East.
+*/
+class BarChartOneColumnThreeFactorTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData3Factors.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedFactors("Factor1")
+        frame:AddSelectedFactors("Factor2")
+        frame:AddSelectedFactors("Factor3")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart One Column - Three Factors")
+        chart:SetSubtitle("One Column - Three Factors")
+
+        return chart
+    end
+end

@@ -108,6 +108,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         BarChartStackBarsTest chart12
         BarChartTwoColumnNoFactorTest chart13
         BarChartTwoColumnOneFactorTest chart14
+        BarChartOneColumnThreeFactorTest chart15
+        BarChartOneColumnThreeFactorHorizontalTest chart16
+        BarChartOneColumnThreeFactorColumnsTest chart17
 
         bars:Add(chart0)
         bars:Add(chart1)
@@ -124,6 +127,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         bars:Add(chart12)
         bars:Add(chart13)
         bars:Add(chart14)
+        bars:Add(chart15)
+        bars:Add(chart16)
+        bars:Add(chart17)
         charts:Add(bars)
     end
 
@@ -144,6 +150,12 @@ DesktopConfiguration config = GetDesktopConfiguration()
         HistogramTrendlineHorizontalTest chart13
         HistogramTrendlineTest chart14
         HistogramTwoColumnNoSeparationTest chart15
+        HistogramTrendlinePolygonTest chart16
+        HistogramTrendlinePolygonHorizontalTest chart17
+        HistogramTrendlineSmoothTest chart18
+        HistogramTrendlineDensityTest chart19
+        HistogramTrendlineDensityHorizontalTest chart20
+        HistogramTrendlineDensityPercentTest chart21
 
         hists:Add(chart0)
         hists:Add(chart1)
@@ -161,6 +173,12 @@ DesktopConfiguration config = GetDesktopConfiguration()
         hists:Add(chart13)
         hists:Add(chart14)
         hists:Add(chart15)
+        hists:Add(chart16)
+        hists:Add(chart17)
+        hists:Add(chart18)
+        hists:Add(chart19)
+        hists:Add(chart20)
+        hists:Add(chart21)
         charts:Add(hists)
     end
 
@@ -177,6 +195,8 @@ DesktopConfiguration config = GetDesktopConfiguration()
         PieChartTwoColumnNoFactorTest chart9
         PieChartTwoColumnOneFactorTest chart10
         PieChartValueAnnotationTest chart11
+        PieChartOneColumnTwoFactorTest chart12
+        PieChartOneColumnThreeFactorTest chart13
 
         pies:Add(chart0)
         pies:Add(chart1)
@@ -190,6 +210,8 @@ DesktopConfiguration config = GetDesktopConfiguration()
         pies:Add(chart9)
         pies:Add(chart10)
         pies:Add(chart11)
+        pies:Add(chart12)
+        pies:Add(chart13)
         charts:Add(pies)
     end
 
@@ -205,6 +227,8 @@ DesktopConfiguration config = GetDesktopConfiguration()
         BoxPlotSetColorPaletteTest chart8
         BoxPlotTwoColumnNoFactorTest chart9
         BoxPlotTwoColumnOneFactorTest chart10
+        BoxPlotOneColumnThreeFactorTest chart11
+        BoxPlotOneColumnThreeFactorHorizontalTest chart12
 
         boxes:Add(chart0)
         boxes:Add(chart1)
@@ -217,6 +241,8 @@ DesktopConfiguration config = GetDesktopConfiguration()
         boxes:Add(chart8)
         boxes:Add(chart9)
         boxes:Add(chart10)
+        boxes:Add(chart11)
+        boxes:Add(chart12)
         charts:Add(boxes)
     end
 
@@ -234,6 +260,8 @@ DesktopConfiguration config = GetDesktopConfiguration()
         ViolinPlotSplitPlotTest chart10
         ViolinPlotTwoColumnNoFactorTest chart11
         ViolinPlotTwoColumnOneFactorTest chart12
+        ViolinPlotOneColumnThreeFactorTest chart13
+        ViolinPlotOneColumnThreeFactorHorizontalTest chart14
 
         violins:Add(chart0)
         violins:Add(chart1)
@@ -248,6 +276,8 @@ DesktopConfiguration config = GetDesktopConfiguration()
         violins:Add(chart10)
         violins:Add(chart11)
         violins:Add(chart12)
+        violins:Add(chart13)
+        violins:Add(chart14)
         charts:Add(violins)
     end
 
@@ -265,6 +295,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         LineChartSetLineDensityTest chart10
         LineChartSetPointDensityTest chart11
         LineChartTwoColumnsNoSeparationTest chart12
+        LineChartOneColumnTwoFactorTest chart13
+        LineChartOneColumnThreeFactorTest chart14
+        LineChartOneColumnThreeFactorFlipOrientationTest chart15
 
         lines:Add(chart0)
         lines:Add(chart1)
@@ -279,6 +312,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         lines:Add(chart10)
         lines:Add(chart11)
         lines:Add(chart12)
+        lines:Add(chart13)
+        lines:Add(chart14)
+        lines:Add(chart15)
         charts:Add(lines)
     end
 
@@ -294,6 +330,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         ScatterPlotSetColorPaletteTest chart8
         ScatterPlotSetPointDensityTest chart9
         ScatterPlotTwoColumnOneFactorTest chart10
+        ScatterPlotTwoColumnTwoFactorTest chart11
+        ScatterPlotTwoColumnThreeFactorTest chart12
+        ScatterPlotTwoColumnThreeFactorRegressionTest chart13
 
         scats:Add(chart0)
         scats:Add(chart1)
@@ -306,6 +345,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         scats:Add(chart8)
         scats:Add(chart9)
         scats:Add(chart10)
+        scats:Add(chart11)
+        scats:Add(chart12)
+        scats:Add(chart13)
         charts:Add(scats)
     end
 

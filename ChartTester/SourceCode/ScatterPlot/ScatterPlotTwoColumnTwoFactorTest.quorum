@@ -1,0 +1,27 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Compute.Statistics.Charts.ScatterPlotCreator
+
+/*
+    Made with the creator, since the data frame still sends two factors to its older
+    chart. Check: one panel per Factor2 level (no, yes), points colored A to D.
+*/
+class ScatterPlotTwoColumnTwoFactorTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData3Factors.csv")
+        // Columns: 1 is Column1, 2 is Column2, 3 to 5 are Factor1 to Factor3.
+        ScatterPlotCreator creator
+        creator:AddColumn(2)
+        creator:AddColumn(1)
+        creator:AddFactor(3)
+        creator:AddFactor(4)
+
+        ScatterPlot chart = cast(ScatterPlot, frame:CreateChart(creator))
+        chart:SetTitle("ScatterPlot Two Columns - Two Factors")
+        chart:SetSubtitle("Two Columns - Two Factors")
+
+        return chart
+    end
+end
