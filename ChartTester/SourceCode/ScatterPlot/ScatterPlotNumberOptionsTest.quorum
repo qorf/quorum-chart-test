@@ -1,0 +1,35 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Interface.Controls.Charts.Scales.AxisLabelFormat
+
+/*
+    Check: X labels have a + before positive values, no sign on 0, and
+    no zeros they don't need, such as +5 rather than +5.0. Y labels are
+    percents with a decimal comma, such as 50,0%. A screen reader still
+    hears the plain values.
+    The data in ChartTestScales.csv is made up for these tests.
+*/
+class ScatterPlotNumberOptionsTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Signed")
+        frame:AddSelectedColumns("Fraction")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Number Options Test")
+        chart:SetSubtitle("Signs shown, zeros trimmed, decimal commas")
+        AxisLabelFormat signs
+        signs:SetSignShown(true)
+        signs:SetTrimZeros(true)
+        chart:SetXAxisLabelFormat(signs)
+        AxisLabelFormat commas
+        commas:SetFormat(commas:PERCENT)
+        commas:SetDecimals(1)
+        commas:SetDecimalMark(",")
+        chart:SetYAxisLabelFormat(commas)
+
+        return chart
+    end
+end

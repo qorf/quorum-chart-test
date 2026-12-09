@@ -1,0 +1,19 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.LineChart
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class LineChartLogZeroValuesTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("WithZero")
+
+        LineChart chart = frame:LineChart()
+        chart:SetTitle("LineChart Log Zero Values Test")
+        chart:SetSubtitle("The line has gaps at values left out, never drops to the axis")
+        chart:SetYAxisScale(chart:parent:Chart:LOG_SCALE)
+
+        return chart
+    end
+end

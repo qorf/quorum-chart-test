@@ -1,0 +1,26 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The value axis ends at 100,000,000. Bars for larger values
+    stop at the top edge instead of running past it. A screen reader
+    still gives each bar its whole value.
+    The data in ChartTestScales.csv is made up for these tests.
+*/
+class BarChartClampedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Huge")
+        frame:AddSelectedFactors("Label")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart Clamped Test")
+        chart:SetSubtitle("Maximum 100,000,000, values kept inside the axis")
+        chart:SetYAxisMaximum(100000000)
+        chart:SetYAxisClamped(true)
+
+        return chart
+    end
+end

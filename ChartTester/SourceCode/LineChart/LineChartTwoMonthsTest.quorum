@@ -1,0 +1,19 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.LineChart
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestDates.csv is made up for these tests.
+class LineChartTwoMonthsTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestDates.csv")
+        frame:AddSelectedColumns("Value")
+        frame:AddSelectedFactors("TwoMonths")
+
+        LineChart chart = frame:LineChart()
+        chart:SetTitle("LineChart Two Months Test")
+        chart:SetSubtitle("Ticks on days or weeks")
+
+        return chart
+    end
+end

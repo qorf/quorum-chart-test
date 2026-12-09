@@ -1,0 +1,19 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.LineChart
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class LineChartSymlogZeroValuesTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("WithZero")
+
+        LineChart chart = frame:LineChart()
+        chart:SetTitle("LineChart Symlog Zero Values Test")
+        chart:SetSubtitle("Same data as the log test, nothing left out")
+        chart:SetYAxisScale(chart:parent:Chart:SYMLOG_SCALE)
+
+        return chart
+    end
+end

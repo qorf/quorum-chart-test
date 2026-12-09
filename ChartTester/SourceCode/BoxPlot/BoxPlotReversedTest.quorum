@@ -1,0 +1,24 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BoxPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The value axis has its highest value at the bottom. Each box
+    and its whiskers are whole and match the axis: the maximum line is
+    at the bottom, the minimum at the top.
+*/
+class BoxPlotReversedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedFactors("Factor1")
+
+        BoxPlot chart = frame:BoxPlot()
+        chart:SetTitle("BoxPlot Reversed Test")
+        chart:SetSubtitle("The value axis runs from its maximum at the bottom")
+        chart:SetYAxisReversed(true)
+
+        return chart
+    end
+end

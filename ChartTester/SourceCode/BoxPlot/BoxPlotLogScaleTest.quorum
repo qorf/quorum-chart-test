@@ -1,0 +1,20 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BoxPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class BoxPlotLogScaleTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Skewed")
+        frame:AddSelectedFactors("Group")
+
+        BoxPlot chart = frame:BoxPlot()
+        chart:SetTitle("BoxPlot Log Scale Test")
+        chart:SetSubtitle("Whiskers and boxes placed by the log scale")
+        chart:SetYAxisScale(chart:parent:Chart:LOG_SCALE)
+
+        return chart
+    end
+end

@@ -1,0 +1,34 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Containers.Array
+
+/*
+    Check: The value axis has exactly five ticks, 0, 50,000,000,
+    100,000,000, 250,000,000 and 500,000,000, unevenly spaced. Each bar
+    is the total for its label, the tallest about 506,000,000, so the
+    axis reaches a little past the last tick. Every bar ends at its
+    value.
+    The data in ChartTestScales.csv is made up for these tests.
+*/
+class BarChartChosenTicksTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Huge")
+        frame:AddSelectedFactors("Label")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart Chosen Ticks Test")
+        chart:SetSubtitle("Ticks at 0, 50M, 100M, 250M and 500M")
+        Array<number> ticks
+        ticks:Add(0)
+        ticks:Add(50000000)
+        ticks:Add(100000000)
+        ticks:Add(250000000)
+        ticks:Add(500000000)
+        chart:SetYAxisTicks(ticks)
+
+        return chart
+    end
+end

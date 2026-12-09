@@ -1,0 +1,20 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class ScatterPlotLogScaleTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("id")
+        frame:AddSelectedColumns("Skewed")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Log Scale Test")
+        chart:SetSubtitle("Ticks at 1, 10, 100 ... 1,000,000, evenly spaced")
+        chart:SetYAxisScale(chart:parent:Chart:LOG_SCALE)
+
+        return chart
+    end
+end

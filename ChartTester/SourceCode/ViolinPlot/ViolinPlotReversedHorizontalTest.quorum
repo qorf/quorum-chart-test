@@ -1,0 +1,25 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ViolinPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The horizontal value axis has its highest value on the left.
+    The violins are mirrored left to right, with their boxes and
+    whiskers matching the axis.
+*/
+class ViolinPlotReversedHorizontalTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedFactors("Factor1")
+
+        ViolinPlot chart = frame:ViolinPlot()
+        chart:SetTitle("ViolinPlot Reversed Horizontal Test")
+        chart:SetSubtitle("The value axis runs from its maximum on the left")
+        chart:SetOrientationToHorizontal()
+        chart:SetXAxisReversed(true)
+
+        return chart
+    end
+end

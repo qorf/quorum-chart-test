@@ -1,0 +1,21 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class BarChartAnnotationFormatTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Huge")
+        frame:AddSelectedFactors("Label")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart Annotation Format Test")
+        chart:SetSubtitle("Bar annotations use the axis format (short)")
+        chart:SetYAxisLabelFormat(chart:parent:Chart:SHORT_LABELS)
+        chart:ShowAnnotations(true)
+
+        return chart
+    end
+end

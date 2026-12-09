@@ -1,0 +1,26 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The X axis has its highest value on the left, so the points
+    are those in ScatterPlot Linear Regression Test mirrored left to
+    right. Each regression line still runs through its points.
+*/
+class ScatterPlotReversedRegressionTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedColumns("Column2")
+        frame:AddSelectedFactors("Factor1")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Reversed Regression Test")
+        chart:SetSubtitle("The X axis runs from its maximum on the left")
+        chart:ShowLinearRegression(true)
+        chart:SetXAxisReversed(true)
+
+        return chart
+    end
+end

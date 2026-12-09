@@ -1,0 +1,19 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class ScatterPlotHugeRangeTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("id")
+        frame:AddSelectedColumns("Huge")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Huge Range Test")
+        chart:SetSubtitle("2 to 10 ticks, steps of 1, 2 or 5 times a power of 10")
+
+        return chart
+    end
+end

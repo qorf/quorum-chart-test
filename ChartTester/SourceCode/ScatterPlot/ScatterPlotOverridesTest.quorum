@@ -1,0 +1,21 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class ScatterPlotOverridesTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("id")
+        frame:AddSelectedColumns("Huge")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Overrides Test")
+        chart:SetSubtitle("Y minimum 0 and interval 25,000,000 win over the rule")
+        chart:SetYAxisMinimum(0)
+        chart:SetYTickInterval(25000000)
+
+        return chart
+    end
+end

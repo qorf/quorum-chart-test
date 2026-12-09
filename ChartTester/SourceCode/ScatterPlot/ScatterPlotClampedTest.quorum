@@ -1,0 +1,26 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The X axis ends at 500. Points with a larger X value are left
+    out instead of drawn past the edge. Moving to one of them with the
+    keyboard still describes its true values.
+*/
+class ScatterPlotClampedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedColumns("Column2")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Clamped Test")
+        chart:SetSubtitle("X maximum 500, values kept inside the axis")
+        // Clamping first: these charts refuse an end inside the data otherwise.
+        chart:SetXAxisClamped(true)
+        chart:SetXAxisMaximum(500)
+
+        return chart
+    end
+end

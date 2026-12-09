@@ -1,0 +1,26 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Interface.Controls.Charts.Scales.CurrencyLabelFormat
+
+/*
+    Check: the value axis reads $0, $100,000,000 ... and a selected bar's
+    label reads like $407,218,186. A screen reader still hears the plain
+    value. The data in ChartTestScales.csv is made up for these tests.
+*/
+class BarChartCustomLabelFormatTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Huge")
+        frame:AddSelectedFactors("Label")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart Custom Label Format Test")
+        chart:SetSubtitle("A currency format: dollars")
+        CurrencyLabelFormat dollars
+        chart:SetYAxisLabelFormat(dollars)
+
+        return chart
+    end
+end

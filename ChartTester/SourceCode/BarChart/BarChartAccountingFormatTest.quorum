@@ -1,0 +1,28 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Interface.Controls.Charts.Scales.CurrencyLabelFormat
+
+/*
+    Check: Value labels are dollars, negative ones in parentheses, such
+    as ($200) and $400. A selected bar's label is written the same way.
+    A screen reader still hears the plain value.
+*/
+class BarChartAccountingFormatTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedColumns("Negative1")
+        frame:AddSelectedFactors("Factor1")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart Accounting Format Test")
+        chart:SetSubtitle("Dollars, negatives in parentheses")
+        CurrencyLabelFormat dollars
+        dollars:SetNegativeInParentheses(true)
+        chart:SetYAxisLabelFormat(dollars)
+
+        return chart
+    end
+end

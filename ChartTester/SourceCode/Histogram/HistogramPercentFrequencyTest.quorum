@@ -1,0 +1,19 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.Histogram
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class HistogramPercentFrequencyTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Huge")
+
+        Histogram chart = frame:Histogram()
+        chart:SetTitle("Histogram Percent Frequency Test")
+        chart:SetSubtitle("Frequency axis reads 0% to 40%, not 0.0 to 0.4")
+        chart:SetFrequencyAsPercent(true)
+
+        return chart
+    end
+end

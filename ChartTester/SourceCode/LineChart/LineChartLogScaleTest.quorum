@@ -1,0 +1,19 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.LineChart
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class LineChartLogScaleTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Skewed")
+
+        LineChart chart = frame:LineChart()
+        chart:SetTitle("LineChart Log Scale Test")
+        chart:SetSubtitle("Lines and points placed by the log scale")
+        chart:SetYAxisScale(chart:parent:Chart:LOG_SCALE)
+
+        return chart
+    end
+end

@@ -1,0 +1,20 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class ScatterPlotSquareRootScaleTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("id")
+        frame:AddSelectedColumns("Skewed")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Square Root Scale Test")
+        chart:SetSubtitle("Ticks placed by the scale, not evenly")
+        chart:SetYAxisScale(chart:parent:Chart:SQUARE_ROOT_SCALE)
+
+        return chart
+    end
+end

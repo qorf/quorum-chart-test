@@ -1,0 +1,21 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class ScatterPlotLogBothAxesTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Skewed")
+        frame:AddSelectedColumns("SkewedDouble")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Log Both Axes Test")
+        chart:SetSubtitle("Log x and y: points on a straight line")
+        chart:SetXAxisScale(chart:parent:Chart:LOG_SCALE)
+        chart:SetYAxisScale(chart:parent:Chart:LOG_SCALE)
+
+        return chart
+    end
+end

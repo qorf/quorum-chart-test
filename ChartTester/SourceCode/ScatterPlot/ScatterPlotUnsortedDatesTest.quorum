@@ -1,0 +1,19 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestDates.csv is made up for these tests.
+class ScatterPlotUnsortedDatesTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestDates.csv")
+        frame:AddSelectedColumns("Unsorted")
+        frame:AddSelectedColumns("Value")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Unsorted Dates Test")
+        chart:SetSubtitle("The same axis as Two Months, not from the first and last rows")
+
+        return chart
+    end
+end

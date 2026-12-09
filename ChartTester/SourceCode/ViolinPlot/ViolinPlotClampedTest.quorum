@@ -1,0 +1,27 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ViolinPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The value axis runs from 300 to 500. The violins are cut flat
+    at both edges instead of running past them, and whiskers stop at the
+    edges.
+*/
+class ViolinPlotClampedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedFactors("Factor1")
+
+        ViolinPlot chart = frame:ViolinPlot()
+        chart:SetTitle("ViolinPlot Clamped Test")
+        chart:SetSubtitle("Minimum 300, maximum 500, values kept inside the axis")
+        // Clamping first: these charts refuse an end inside the data otherwise.
+        chart:SetYAxisClamped(true)
+        chart:SetYAxisMinimum(300)
+        chart:SetYAxisMaximum(500)
+
+        return chart
+    end
+end

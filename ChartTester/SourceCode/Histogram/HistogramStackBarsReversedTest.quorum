@@ -1,0 +1,27 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.Histogram
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The frequency axis has its highest value at the bottom. Each
+    stack hangs down from the top edge with its pieces touching, the
+    same lengths as in Histogram Stack Bars Test.
+*/
+class HistogramStackBarsReversedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedColumns("Column2")
+        frame:AddSelectedColumns("Column3")
+
+        Histogram chart = frame:Histogram()
+        chart:SetTitle("Histogram Stack Bars Reversed Test")
+        chart:SetSubtitle("Stacks hang from the top")
+        chart:SeparateBySeries(false)
+        chart:StackBars(true)
+        chart:SetYAxisReversed(true)
+
+        return chart
+    end
+end

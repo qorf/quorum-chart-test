@@ -1,0 +1,26 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BoxPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The value axis ends at 1,000. Whiskers that would run past it
+    stop at the top edge, and outliers above 1,000 are left out.
+    The data in ChartTestScales.csv is made up for these tests.
+*/
+class BoxPlotClampedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Skewed")
+        frame:AddSelectedFactors("Group")
+
+        BoxPlot chart = frame:BoxPlot()
+        chart:SetTitle("BoxPlot Clamped Test")
+        chart:SetSubtitle("Maximum 1,000, values kept inside the axis")
+        // Clamping first: these charts refuse an end inside the data otherwise.
+        chart:SetYAxisClamped(true)
+        chart:SetYAxisMaximum(1000)
+
+        return chart
+    end
+end

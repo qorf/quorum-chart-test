@@ -1,0 +1,35 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Containers.Array
+
+/*
+    Check: The X axis has exactly the ticks 200, 250, 400 and 650, and
+    the Y axis 200, 500 and 850, unevenly spaced. Each axis reaches the
+    lowest and highest of its ticks or data.
+*/
+class ScatterPlotChosenTicksTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedColumns("Column2")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Chosen Ticks Test")
+        chart:SetSubtitle("Uneven ticks on both axes")
+        Array<number> xTicks
+        xTicks:Add(200)
+        xTicks:Add(250)
+        xTicks:Add(400)
+        xTicks:Add(650)
+        chart:SetXAxisTicks(xTicks)
+        Array<number> yTicks
+        yTicks:Add(850)
+        yTicks:Add(200)
+        yTicks:Add(500)
+        chart:SetYAxisTicks(yTicks)
+
+        return chart
+    end
+end

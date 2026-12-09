@@ -1,0 +1,21 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class ScatterPlotLogRegressionTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("id")
+        frame:AddSelectedColumns("Skewed")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Log Regression Test")
+        chart:SetSubtitle("Regression line and residual squares hidden on a log axis")
+        chart:SetYAxisScale(chart:parent:Chart:LOG_SCALE)
+        chart:ShowLinearRegression(true)
+
+        return chart
+    end
+end

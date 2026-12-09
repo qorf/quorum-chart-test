@@ -1,0 +1,32 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Interface.Controls.Charts.Scales.CurrencyLabelFormat
+use Libraries.Interface.Controls.Charts.Scales.AxisLabelFormat
+
+/*
+    Check: the value axis is horizontal and reads 0 kr, 100M kr ... (SHORT,
+    with the symbol after the number), and a selected bar's label reads
+    like 407.22M kr. A screen reader still hears the plain value. The data
+    in ChartTestScales.csv is made up for these tests.
+*/
+class BarChartCurrencyShortHorizontalTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Huge")
+        frame:AddSelectedFactors("Label")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart Currency Short Horizontal Test")
+        chart:SetSubtitle("A currency format with the symbol after: kronor")
+        chart:SetOrientationToHorizontal()
+        CurrencyLabelFormat kronor
+        kronor:SetFormat(kronor:parent:AxisLabelFormat:SHORT)
+        kronor:SetSymbol(" kr")
+        kronor:SetSymbolAfter(true)
+        chart:SetXAxisLabelFormat(kronor)
+
+        return chart
+    end
+end

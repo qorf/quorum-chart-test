@@ -1,0 +1,27 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The value axis has its highest value at the bottom. Each
+    stack hangs down from 0 at the top, its pieces touching, the same
+    lengths as in BarChart Stack Bars Test.
+*/
+class BarChartStackBarsReversedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedColumns("Column2")
+        frame:AddSelectedColumns("Column3")
+        frame:AddSelectedFactors("Factor1")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart Stack Bars Reversed Test")
+        chart:SetSubtitle("Stacks hang down from 0")
+        chart:StackBars(true)
+        chart:SetYAxisReversed(true)
+
+        return chart
+    end
+end

@@ -1,0 +1,25 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.Histogram
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The frequency axis ends at 3. Bars for larger counts stop at
+    the top edge, and the trend line runs along the top edge where it
+    would be higher.
+*/
+class HistogramClampedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+
+        Histogram chart = frame:Histogram()
+        chart:SetTitle("Histogram Clamped Test")
+        chart:SetSubtitle("Maximum 3, values kept inside the axis")
+        chart:ShowTrendLine(true)
+        chart:SetYAxisMaximum(3)
+        chart:SetYAxisClamped(true)
+
+        return chart
+    end
+end

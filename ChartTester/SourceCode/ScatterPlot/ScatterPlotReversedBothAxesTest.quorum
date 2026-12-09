@@ -1,0 +1,25 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.ScatterPlot
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The X axis has its highest value on the left and the Y axis
+    at the bottom, so the points are those in an unreversed chart turned
+    half a turn.
+*/
+class ScatterPlotReversedBothAxesTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+        frame:AddSelectedColumns("Column2")
+
+        ScatterPlot chart = frame:ScatterPlot()
+        chart:SetTitle("ScatterPlot Reversed Both Axes Test")
+        chart:SetSubtitle("Both axes run from their maximum")
+        chart:SetXAxisReversed(true)
+        chart:SetYAxisReversed(true)
+
+        return chart
+    end
+end

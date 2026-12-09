@@ -1,0 +1,20 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.BarChart
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class BarChartShortLabelsTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Huge")
+        frame:AddSelectedFactors("Label")
+
+        BarChart chart = frame:BarChart()
+        chart:SetTitle("BarChart Short Labels Test")
+        chart:SetSubtitle("Labels like 50M, the same unit on every tick")
+        chart:SetYAxisLabelFormat(chart:parent:Chart:SHORT_LABELS)
+
+        return chart
+    end
+end

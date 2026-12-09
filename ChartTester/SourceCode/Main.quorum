@@ -1,4 +1,6 @@
 use Libraries.Game.Game
+use Libraries.System.Logging.ConsoleLogger
+use Libraries.System.Logging.SharedLogger
 use Libraries.Containers.Array
 use Libraries.Interface.Controls.Charts.Chart
 use Libraries.Interface.Events.KeyboardListener
@@ -37,6 +39,11 @@ DesktopConfiguration config = GetDesktopConfiguration()
         SetFocusManager(newManager)
 
         SetScreenSize(1000,1000)
+
+        // Sends the library's log messages to the console.
+        ConsoleLogger console
+        SharedLogger logger
+        logger:SetLogger(console)
         LoadBarCharts()
         LoadHistograms()
         LoadPieCharts()
@@ -111,6 +118,22 @@ DesktopConfiguration config = GetDesktopConfiguration()
         BarChartOneColumnThreeFactorTest chart15
         BarChartOneColumnThreeFactorHorizontalTest chart16
         BarChartOneColumnThreeFactorColumnsTest chart17
+        BarChartHugeValuesTest chart18
+        BarChartHugeValuesHorizontalTest chart19
+        BarChartGroupedLabelsTest chart20
+        BarChartShortLabelsTest chart21
+        BarChartAnnotationFormatTest chart22
+        BarChartLogScaleTest chart23
+        BarChartSymlogScaleTest chart24
+        BarChartCustomLabelFormatTest chart25
+        BarChartCurrencyShortHorizontalTest chart26
+        BarChartChosenTicksTest chart27
+        BarChartReversedTest chart28
+        BarChartReversedHorizontalTest chart29
+        BarChartStackBarsReversedTest chart30
+        BarChartClampedTest chart31
+        BarChartStackBarsClampedTest chart32
+        BarChartAccountingFormatTest chart33
 
         bars:Add(chart0)
         bars:Add(chart1)
@@ -130,6 +153,22 @@ DesktopConfiguration config = GetDesktopConfiguration()
         bars:Add(chart15)
         bars:Add(chart16)
         bars:Add(chart17)
+        bars:Add(chart18)
+        bars:Add(chart19)
+        bars:Add(chart20)
+        bars:Add(chart21)
+        bars:Add(chart22)
+        bars:Add(chart23)
+        bars:Add(chart24)
+        bars:Add(chart25)
+        bars:Add(chart26)
+        bars:Add(chart27)
+        bars:Add(chart28)
+        bars:Add(chart29)
+        bars:Add(chart30)
+        bars:Add(chart31)
+        bars:Add(chart32)
+        bars:Add(chart33)
         charts:Add(bars)
     end
 
@@ -156,6 +195,12 @@ DesktopConfiguration config = GetDesktopConfiguration()
         HistogramTrendlineDensityTest chart19
         HistogramTrendlineDensityHorizontalTest chart20
         HistogramTrendlineDensityPercentTest chart21
+        HistogramTinyRangeTest chart22
+        HistogramPercentFrequencyTest chart23
+        HistogramLogScaleTest chart24
+        HistogramReversedTest chart25
+        HistogramStackBarsReversedTest chart26
+        HistogramClampedTest chart27
 
         hists:Add(chart0)
         hists:Add(chart1)
@@ -179,6 +224,12 @@ DesktopConfiguration config = GetDesktopConfiguration()
         hists:Add(chart19)
         hists:Add(chart20)
         hists:Add(chart21)
+        hists:Add(chart22)
+        hists:Add(chart23)
+        hists:Add(chart24)
+        hists:Add(chart25)
+        hists:Add(chart26)
+        hists:Add(chart27)
         charts:Add(hists)
     end
 
@@ -229,6 +280,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         BoxPlotTwoColumnOneFactorTest chart10
         BoxPlotOneColumnThreeFactorTest chart11
         BoxPlotOneColumnThreeFactorHorizontalTest chart12
+        BoxPlotLogScaleTest chart13
+        BoxPlotReversedTest chart14
+        BoxPlotClampedTest chart15
 
         boxes:Add(chart0)
         boxes:Add(chart1)
@@ -243,6 +297,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         boxes:Add(chart10)
         boxes:Add(chart11)
         boxes:Add(chart12)
+        boxes:Add(chart13)
+        boxes:Add(chart14)
+        boxes:Add(chart15)
         charts:Add(boxes)
     end
 
@@ -262,6 +319,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         ViolinPlotTwoColumnOneFactorTest chart12
         ViolinPlotOneColumnThreeFactorTest chart13
         ViolinPlotOneColumnThreeFactorHorizontalTest chart14
+        ViolinPlotReversedTest chart15
+        ViolinPlotReversedHorizontalTest chart16
+        ViolinPlotClampedTest chart17
 
         violins:Add(chart0)
         violins:Add(chart1)
@@ -278,6 +338,9 @@ DesktopConfiguration config = GetDesktopConfiguration()
         violins:Add(chart12)
         violins:Add(chart13)
         violins:Add(chart14)
+        violins:Add(chart15)
+        violins:Add(chart16)
+        violins:Add(chart17)
         charts:Add(violins)
     end
 
@@ -298,6 +361,16 @@ DesktopConfiguration config = GetDesktopConfiguration()
         LineChartOneColumnTwoFactorTest chart13
         LineChartOneColumnThreeFactorTest chart14
         LineChartOneColumnThreeFactorFlipOrientationTest chart15
+        LineChartSignedRangeTest chart16
+        LineChartLogZeroValuesTest chart17
+        LineChartLogScaleTest chart18
+        LineChartSymlogZeroValuesTest chart19
+        LineChartThreeDaysTest chart20
+        LineChartTwoMonthsTest chart21
+        LineChartMonthEndsTest chart22
+        LineChartReversedTest chart23
+        LineChartClampedTest chart24
+        LineChartLogChosenTicksTest chart25
 
         lines:Add(chart0)
         lines:Add(chart1)
@@ -315,6 +388,16 @@ DesktopConfiguration config = GetDesktopConfiguration()
         lines:Add(chart13)
         lines:Add(chart14)
         lines:Add(chart15)
+        lines:Add(chart16)
+        lines:Add(chart17)
+        lines:Add(chart18)
+        lines:Add(chart19)
+        lines:Add(chart20)
+        lines:Add(chart21)
+        lines:Add(chart22)
+        lines:Add(chart23)
+        lines:Add(chart24)
+        lines:Add(chart25)
         charts:Add(lines)
     end
 
@@ -333,6 +416,27 @@ DesktopConfiguration config = GetDesktopConfiguration()
         ScatterPlotTwoColumnTwoFactorTest chart11
         ScatterPlotTwoColumnThreeFactorTest chart12
         ScatterPlotTwoColumnThreeFactorRegressionTest chart13
+        ScatterPlotTinyRangeTest chart14
+        ScatterPlotHugeRangeTest chart15
+        ScatterPlotOverridesTest chart16
+        ScatterPlotSeparatedRangesTest chart17
+        ScatterPlotPercentFormatTest chart18
+        ScatterPlotPercentOfHundredTest chart19
+        ScatterPlotLogScaleTest chart20
+        ScatterPlotLogBothAxesTest chart21
+        ScatterPlotLogZeroValuesTest chart22
+        ScatterPlotLogRegressionTest chart23
+        ScatterPlotSquareRootScaleTest chart24
+        ScatterPlotSymlogScaleTest chart25
+        ScatterPlotSymlogConstantTest chart26
+        ScatterPlotThreeYearsTest chart27
+        ScatterPlotFortyYearsTest chart28
+        ScatterPlotUnsortedDatesTest chart29
+        ScatterPlotReversedRegressionTest chart30
+        ScatterPlotReversedBothAxesTest chart31
+        ScatterPlotClampedTest chart32
+        ScatterPlotChosenTicksTest chart33
+        ScatterPlotNumberOptionsTest chart34
 
         scats:Add(chart0)
         scats:Add(chart1)
@@ -348,6 +452,27 @@ DesktopConfiguration config = GetDesktopConfiguration()
         scats:Add(chart11)
         scats:Add(chart12)
         scats:Add(chart13)
+        scats:Add(chart14)
+        scats:Add(chart15)
+        scats:Add(chart16)
+        scats:Add(chart17)
+        scats:Add(chart18)
+        scats:Add(chart19)
+        scats:Add(chart20)
+        scats:Add(chart21)
+        scats:Add(chart22)
+        scats:Add(chart23)
+        scats:Add(chart24)
+        scats:Add(chart25)
+        scats:Add(chart26)
+        scats:Add(chart27)
+        scats:Add(chart28)
+        scats:Add(chart29)
+        scats:Add(chart30)
+        scats:Add(chart31)
+        scats:Add(chart32)
+        scats:Add(chart33)
+        scats:Add(chart34)
         charts:Add(scats)
     end
 
@@ -357,7 +482,12 @@ DesktopConfiguration config = GetDesktopConfiguration()
 
     action Update(number seconds)
         if written = false and svgDelay > 5
-            currentChart:Save(currentChart:GetTitle() + ".svg")
+            // A failed save is printed: errors thrown during Update don't reach the console.
+            check
+                currentChart:Save(currentChart:GetTitle() + ".svg")
+            detect saveError
+                output "Could not save " + currentChart:GetTitle() + ": " + saveError:GetErrorMessage()
+            end
             written = true
             svgDelay = 0
         elseif written = false

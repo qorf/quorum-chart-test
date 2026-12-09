@@ -1,0 +1,24 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.Histogram
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The frequency axis has its highest value at the bottom. Bars
+    hang down from the top edge, and the trend line runs through the
+    ends of the bars.
+*/
+class HistogramReversedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+
+        Histogram chart = frame:Histogram()
+        chart:SetTitle("Histogram Reversed Test")
+        chart:SetSubtitle("Bars hang from the top; trend line follows")
+        chart:ShowTrendLine(true)
+        chart:SetYAxisReversed(true)
+
+        return chart
+    end
+end

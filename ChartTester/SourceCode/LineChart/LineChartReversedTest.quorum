@@ -1,0 +1,22 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.LineChart
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The value axis has its highest value at the bottom, so the
+    line is upside down compared with an unreversed chart of Column1.
+*/
+class LineChartReversedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+
+        LineChart chart = frame:LineChart()
+        chart:SetTitle("LineChart Reversed Test")
+        chart:SetSubtitle("The value axis runs from its maximum at the bottom")
+        chart:SetYAxisReversed(true)
+
+        return chart
+    end
+end

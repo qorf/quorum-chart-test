@@ -1,0 +1,32 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.LineChart
+use Libraries.Interface.Controls.Charts.Chart
+use Libraries.Containers.Array
+
+/*
+    Check: The log value axis has exactly the ticks 1, 3, 30, 1,000 and
+    1,000,000, placed by the log scale. Minor grid lines, if shown, fall
+    evenly between them.
+    The data in ChartTestScales.csv is made up for these tests.
+*/
+class LineChartLogChosenTicksTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Skewed")
+
+        LineChart chart = frame:LineChart()
+        chart:SetTitle("LineChart Log Chosen Ticks Test")
+        chart:SetSubtitle("Ticks at 1, 3, 30, 1,000 and 1,000,000")
+        chart:SetYAxisScale(chart:parent:Chart:LOG_SCALE)
+        Array<number> ticks
+        ticks:Add(1)
+        ticks:Add(3)
+        ticks:Add(30)
+        ticks:Add(1000)
+        ticks:Add(1000000)
+        chart:SetYAxisTicks(ticks)
+
+        return chart
+    end
+end

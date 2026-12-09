@@ -1,0 +1,26 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.LineChart
+use Libraries.Interface.Controls.Charts.Chart
+
+/*
+    Check: The value axis runs from 300 to 500. Points outside that
+    range are left out, and the line is cut where it crosses the top or
+    bottom edge, so it never runs past them.
+*/
+class LineChartClampedTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestData.csv")
+        frame:AddSelectedColumns("Column1")
+
+        LineChart chart = frame:LineChart()
+        chart:SetTitle("LineChart Clamped Test")
+        chart:SetSubtitle("Minimum 300, maximum 500, values kept inside the axis")
+        // Clamping first: these charts refuse an end inside the data otherwise.
+        chart:SetYAxisClamped(true)
+        chart:SetYAxisMinimum(300)
+        chart:SetYAxisMaximum(500)
+
+        return chart
+    end
+end

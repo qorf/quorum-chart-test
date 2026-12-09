@@ -1,0 +1,18 @@
+use Libraries.Compute.Statistics.DataFrame
+use Libraries.Interface.Controls.Charts.Histogram
+use Libraries.Interface.Controls.Charts.Chart
+
+// The data in ChartTestScales.csv is made up for these tests.
+class HistogramTinyRangeTest is ChartTest
+    action CreateChart() returns Chart
+        DataFrame frame
+        frame:Load("ChartTestScales.csv")
+        frame:AddSelectedColumns("Tiny")
+
+        Histogram chart = frame:Histogram()
+        chart:SetTitle("Histogram Tiny Range Test")
+        chart:SetSubtitle("Bins and ticks agree; labels have the decimals the step needs")
+
+        return chart
+    end
+end
